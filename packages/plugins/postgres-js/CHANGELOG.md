@@ -1,5 +1,27 @@
 # @ts-safeql/plugin-postgres-js
 
+## 6.2.0
+
+### Patch Changes
+
+- 34fe937: Writing a value that can be `null` into a `NOT NULL` column is now also an error in your editor when it goes through a Postgres.js or Kysely helper, instead of a failure when the query runs.
+
+  ```ts
+  function addMember(name: string | null) {
+    // null value in column "name" of relation "member" violates not-null constraint
+    return sql`INSERT INTO member ${sql({ name })}`;
+  }
+  ```
+
+  This covers rows written inside `sql(...)` with Postgres.js, and `sql.val(value)` and values inside nested `sql` fragments with Kysely.
+
+- Updated dependencies [2242840]
+- Updated dependencies [77fef5e]
+- Updated dependencies [34fe937]
+- Updated dependencies [e4bbf51]
+- Updated dependencies [2187e51]
+  - @ts-safeql/plugin-utils@6.2.0
+
 ## 6.1.0
 
 ### Patch Changes
